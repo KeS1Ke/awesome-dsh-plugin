@@ -87,12 +87,12 @@ jobs:
             node scripts/generate-readme.mjs
             node scripts/sync-added-dates.mjs
 
-            if git diff --quiet -- README.md README.zh-CN.md data/added-dates.json; then
+            if git diff --quiet -- CATALOG.md CATALOG.zh-CN.md data/added-dates.json; then
               echo "READMEs and added-dates already match data/plugins — nothing to do."
               exit 0
             fi
 
-            git add README.md README.zh-CN.md data/added-dates.json
+            git add CATALOG.md CATALOG.zh-CN.md data/added-dates.json
             # The added-date for a new entry is now pinned directly into
             # data/added-dates.json from its data/plugins/*.yml commit above so
             # downstream PR checks and site builds avoid O(N^2) full-history

@@ -52,7 +52,7 @@ for n in "$@"; do
     if [ "$guard" -gt 50 ]; then giveup="more than 50 conflicting commits"; break; fi
 
     # Generated files are regenerated below, so main's copy always wins.
-    git checkout origin/main -- README.md README.zh-CN.md 2>/dev/null
+    git checkout origin/main -- CATALOG.md CATALOG.zh-CN.md 2>/dev/null
 
     # data/screenshots.json is a single JSON object that every screenshot PR
     # appends to, so it collides constantly. Taking main's copy would silently
@@ -143,7 +143,7 @@ for n in "$@"; do
   # and links to locale files that no longer exist. Both showed up as
   # GEN-FAIL "bad entry data", blaming the contributor's YAML for a staleness
   # this script had itself preserved.
-  git checkout origin/main -- README.md README.zh-CN.md 2>/dev/null
+  git checkout origin/main -- CATALOG.md CATALOG.zh-CN.md 2>/dev/null
 
   # Prune screenshots for entries that no longer exist. This has to run on
   # every rebase, not only when screenshots.json conflicted: a branch that
@@ -176,7 +176,7 @@ for n in "$@"; do
   }
   # `git commit --amend` refuses when the amended commit would be empty, and
   # that refusal used to pass silently: the loop pushed on, printed no verdict
-  # for this PR at all, and left README.md modified in the tree — so the *next*
+  # for this PR at all, and left CATALOG.md modified in the tree — so the *next*
   # iteration's `git checkout main` aborted and took an innocent PR down with
   # it. One PR's odd history became a cascade of skipped ones. Whatever the
   # outcome here, leave the tree clean and say what happened.
@@ -213,7 +213,7 @@ for n in "$@"; do
   # the repository's own CI down. pr-guard.yml catches it on the way in; this
   # catches it on the way out, so a maintainer's rebase can never push a
   # workflow deletion onto a contributor's branch either. Refuse and report.
-  stray=$(git diff origin/main --name-only | grep -vE '^(data/|README\.md$|README\.zh\.md$)' || true)
+  stray=$(git diff origin/main --name-only | grep -vE '^(data/|CATALOG\.md$|CATALOG\.zh-CN\.md$)' || true)
   if [ -n "$stray" ]; then
     echo "$n :: OUT-OF-SCOPE (touches files a submission has no business changing — refusing to push)"
     echo "$stray" | sed 's/^/      /'

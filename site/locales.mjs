@@ -21,7 +21,7 @@ export default [
     label: 'EN',
     urlPath: '/',
     out: 'docs/index.html',
-    readme: 'README.md',
+    readme: 'CATALOG.md',
     sep: '-', // list-item separator awesome-lint expects in the English file
     og: '/og-en.png',
     feed: '/feed.xml',
@@ -221,7 +221,7 @@ export default [
     label: '中文',
     urlPath: '/zh/',
     out: 'docs/zh/index.html',
-    readme: 'README.zh-CN.md',
+    readme: 'CATALOG.zh-CN.md',
     sep: '—', // em dash: the hyphen reads as punctuation between Chinese words
     og: '/og-zh.png',
     feed: '/zh/feed.xml',

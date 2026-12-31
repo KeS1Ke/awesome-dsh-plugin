@@ -150,7 +150,7 @@ for (const loc of LOCALES) {
           const label = loc.code === 'en' && /\p{Script=Han}/u.test(e.name)
             ? new URL(e.url).pathname.split('/').slice(1, 3).join('/')
             : e.name
-          return `- [${label}](${e.url}) ${loc.sep} ${escapeRefs(d)}`
+          return `- [${label}](${e.url}) ${loc.sep} ${escapeRefs(d.trimEnd())}`
         })
       return `### ${headingFor(loc, id)}\n\n${lines.join('\n')}`
     })
@@ -194,9 +194,9 @@ if (stale) {
   process.exit(1)
 }
 
-for (const file of ['README.md', 'README.zh-CN.md']) {
+for (const file of ['README.md', 'README.zh-CN.md', ...LOCALES.map(loc => loc.readme)]) {
   const text = fs.readFileSync(file, 'utf8')
-  for (const match of text.matchAll(/\[[^\]]+\]\((README(?:\.[A-Za-z-]+)?\.md)\)/g)) {
+  for (const match of text.matchAll(/\[[^\]]+\]\(((?:README|CATALOG)(?:\.[A-Za-z-]+)?\.md)\)/g)) {
     const target = match[1]
     if (!fs.existsSync(target)) {
       console.error(`${file}: broken locale link -> ${target}`)
