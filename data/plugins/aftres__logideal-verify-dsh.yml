@@ -3,5 +3,5 @@ name: aftres/logideal-verify-dsh
 category: tools
 description:
   en: Read-only offline verification of LogiDeal Deal Receipt v1 and Deal Proof v1 JSON in one tool, with no wallet, keys, files, or network access.
-  zh: ?????? LogiDeal Deal Receipt v1 ? Deal Proof v1 JSON ??? DSH ?????????????????
+  zh: "使用同一工具离线、只读验证 LogiDeal Deal Receipt v1 和 Deal Proof v1 的 JSON 数据，无需访问钱包、密钥、文件或网络。"
 tarball: https://github.com/aftres/logideal-verify-dsh/releases/download/v0.1.0/logideal-verify-dsh-0.1.0.tgz

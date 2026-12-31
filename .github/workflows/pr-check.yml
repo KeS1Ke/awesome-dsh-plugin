@@ -109,7 +109,7 @@ jobs:
             exit 1
           fi
       - name: A generated README row that lists nothing is not a submission
-        # The yml is the submission; README.md and README.zh.md are generated
+        # The yml is the submission; README.md and README.zh-CN.md are generated
         # from data/plugins on main after the merge. So a pull request that
         # changes a generated plugin row and touches no entry file cannot list
         # anything — and it is not harmless, because everything else passes:
@@ -148,7 +148,7 @@ jobs:
             exit 0
           fi
 
-          rows=$(git diff -U0 ${{ github.event.pull_request.base.sha }}...$head_sha -- README.md README.zh.md \
+          rows=$(git diff -U0 ${{ github.event.pull_request.base.sha }}...$head_sha -- README.md README.zh-CN.md \
             | grep -cE '^[+-]- \[[^]]+\]\(https://github\.com/' || true)
           echo "plugin rows added or removed in the generated READMEs: $rows"
           if [ "$rows" -gt 0 ]; then
@@ -201,7 +201,7 @@ jobs:
             || git fetch -q origin "refs/pull/${{ github.event.pull_request.number }}/head" \
             || { echo "::error::could not resolve the pull request's head commit ($head_sha)"; exit 1; }
 
-          if git diff --quiet ${{ github.event.pull_request.base.sha }}...$head_sha -- README.md README.zh.md; then
+          if git diff --quiet ${{ github.event.pull_request.base.sha }}...$head_sha -- README.md README.zh-CN.md; then
             echo "PR does not touch the generated READMEs — regenerating locally for the checks below."
             node scripts/generate-readme.mjs
             exit 0

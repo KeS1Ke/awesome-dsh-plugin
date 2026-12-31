@@ -146,7 +146,11 @@ for (const loc of LOCALES) {
           // the build — an honest gap a maintainer closes later.
           const d = e.description[loc.code] ?? e.description[BASE_LOCALE]
           if (e.description[loc.code] === undefined) untranslated.push(`${loc.readme}: ${e.url}`)
-          return `- [${e.name}](${e.url}) ${loc.sep} ${escapeRefs(d)}`
+          // Use the repository slug when a display name has no English form.
+          const label = loc.code === 'en' && /\p{Script=Han}/u.test(e.name)
+            ? new URL(e.url).pathname.split('/').slice(1, 3).join('/')
+            : e.name
+          return `- [${label}](${e.url}) ${loc.sep} ${escapeRefs(d)}`
         })
       return `### ${headingFor(loc, id)}\n\n${lines.join('\n')}`
     })
@@ -190,7 +194,7 @@ if (stale) {
   process.exit(1)
 }
 
-for (const file of ['README.md', 'README.zh.md']) {
+for (const file of ['README.md', 'README.zh-CN.md']) {
   const text = fs.readFileSync(file, 'utf8')
   for (const match of text.matchAll(/\[[^\]]+\]\((README(?:\.[A-Za-z-]+)?\.md)\)/g)) {
     const target = match[1]

@@ -221,7 +221,7 @@ export default [
     label: '中文',
     urlPath: '/zh/',
     out: 'docs/zh/index.html',
-    readme: 'README.zh.md',
+    readme: 'README.zh-CN.md',
     sep: '—', // em dash: the hyphen reads as punctuation between Chinese words
     og: '/og-zh.png',
     feed: '/zh/feed.xml',

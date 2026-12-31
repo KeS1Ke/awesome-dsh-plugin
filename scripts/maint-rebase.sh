@@ -52,7 +52,7 @@ for n in "$@"; do
     if [ "$guard" -gt 50 ]; then giveup="more than 50 conflicting commits"; break; fi
 
     # Generated files are regenerated below, so main's copy always wins.
-    git checkout origin/main -- README.md README.zh.md 2>/dev/null
+    git checkout origin/main -- README.md README.zh-CN.md 2>/dev/null
 
     # data/screenshots.json is a single JSON object that every screenshot PR
     # appends to, so it collides constantly. Taking main's copy would silently
@@ -143,7 +143,7 @@ for n in "$@"; do
   # and links to locale files that no longer exist. Both showed up as
   # GEN-FAIL "bad entry data", blaming the contributor's YAML for a staleness
   # this script had itself preserved.
-  git checkout origin/main -- README.md README.zh.md 2>/dev/null
+  git checkout origin/main -- README.md README.zh-CN.md 2>/dev/null
 
   # Prune screenshots for entries that no longer exist. This has to run on
   # every rebase, not only when screenshots.json conflicted: a branch that
